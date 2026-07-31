@@ -228,63 +228,50 @@ function MainPage() {
 
     const handleStarting = () => {
         const docsString = "initial docs";
-        // if one of them aren't selected select all
-        if (selectedOrders.filter((order) => order.id <= 3 || order.print_type.toLocaleLowerCase() == docsString ).length 
-            < printOrderRows.filter((order) => order.print_type.toLocaleLowerCase() == docsString ).length + 3) {
-            for (const order of printOrderRows.filter((order) =>  order.id <= 3 || order.print_type.toLocaleLowerCase() == docsString )) {
-                rowSelectionModel.ids.add(order.id);
-            }
-        } else {
-            //unselect all of them
-            for (const order of printOrderRows.filter((order) =>  order.id <= 3 || order.print_type.toLocaleLowerCase() == docsString )) {
-                rowSelectionModel.ids.delete(order.id);
-            }
+        // // if one of them aren't selected select all
+        const idsToToggle = printOrderRows.filter((order) => order.id <= 3 || order.print_type.toLocaleLowerCase() == docsString);
+        const shouldSelect = selectedOrders.filter((order) => order.id <= 3 || order.print_type.toLocaleLowerCase() == docsString).length
+            < idsToToggle.length;
+
+        const newIds = new Set(rowSelectionModel.ids);
+        for (const order of idsToToggle) {
+            if (shouldSelect) newIds.add(order.id);
+            else newIds.delete(order.id);
         }
-        setRowSelectionModel({
-            type: rowSelectionModel.type,
-            ids: rowSelectionModel.ids,
-        });
+        setRowSelectionModel({ type: rowSelectionModel.type, ids: newIds });
     }
 
     const handleLabels = () => {
         const labelsString = "94a";
         const labelsString2 = "k94a";
         // if one of them aren't selected select all
-        if (selectedOrders.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 ).length 
-            < printOrderRows.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 ).length) {
-            for (const order of printOrderRows.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 )) {
-                rowSelectionModel.ids.add(order.id);
-            }
-        } else {
-            //unselect all of them
-            for (const order of printOrderRows.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 )) {
-                rowSelectionModel.ids.delete(order.id);
-            }
+        const idsToToggle = printOrderRows.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 );
+        const shouldSelect = selectedOrders.filter((order) => order.print_type.toLocaleLowerCase().substring(0, 3) == labelsString || order.print_type.toLocaleLowerCase().substring(0, 4) == labelsString2 ).length
+            < idsToToggle.length;
+
+        const newIds = new Set(rowSelectionModel.ids);
+        for (const order of idsToToggle) {
+            if (shouldSelect) newIds.add(order.id);
+            else newIds.delete(order.id);
         }
-        setRowSelectionModel({
-            type: rowSelectionModel.type,
-            ids: rowSelectionModel.ids,
-        });
+        setRowSelectionModel({ type: rowSelectionModel.type, ids: newIds });
         
     }
 
     const handleFinalDocs = () => {
         const docsString = "final docs";
         // if one of them aren't selected select all
-        if (selectedOrders.filter((order) => order.print_type.toLocaleLowerCase() == docsString ).length < printOrderRows.filter((order) => order.print_type.toLocaleLowerCase() == docsString ).length) {
-            for (const order of printOrderRows.filter((order) => order.print_type.toLocaleLowerCase() == docsString )) {
-                rowSelectionModel.ids.add(order.id);
-            }
-        } else {
-            //unselect all of them
-            for (const order of printOrderRows.filter((order) => order.print_type.toLocaleLowerCase() == docsString )) {
-                rowSelectionModel.ids.delete(order.id);
-            }
+        const idsToToggle = printOrderRows.filter((order) => order.print_type.toLocaleLowerCase() == docsString );
+        const shouldSelect = selectedOrders.filter((order) => order.print_type.toLocaleLowerCase() == docsString ).length 
+            < idsToToggle.length;
+
+        const newIds = new Set(rowSelectionModel.ids);
+        for (const order of idsToToggle) {
+            if (shouldSelect) newIds.add(order.id);
+            else newIds.delete(order.id);
         }
-        setRowSelectionModel({
-            type: rowSelectionModel.type,
-            ids: rowSelectionModel.ids,
-        });
+        setRowSelectionModel({ type: rowSelectionModel.type, ids: newIds });
+        
     }
 
     useEffect(() => {

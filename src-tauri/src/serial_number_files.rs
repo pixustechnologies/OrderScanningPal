@@ -9,15 +9,17 @@ pub fn serial_number_tracker(part_number: String, assn_number: String, serial_nu
     // check if file exists and create it 
     let doc_path;
     let file_path;
+    let current_date = Utc::now();
+    let file_name= format!("serialNumberTracker{}.txt", current_date.year());
     // if the DOC_PATH is build,  we navigate AppData, else go to the .env location
     if env!("DOC_PATH") == "build" {
         file_path = app_handle
             .path()
-            .resolve("serialNumberTracker.txt", BaseDirectory::AppData)
+            .resolve(file_name, BaseDirectory::AppData)
             .map_err(|e| format!("Failed to resolve settings path: {}", e))?;
     } else {
         doc_path = env!("DOC_PATH");
-        file_path = PathBuf::from(doc_path).join("serialNumberTracker.txt");
+        file_path = PathBuf::from(doc_path).join(file_name);
     }
     if !fs::exists(&file_path).expect("Can't check existence of serialNumberTracker") {
         match create_serial_number_tracker(&file_path) {
